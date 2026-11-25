@@ -4,33 +4,34 @@
 
 ## 一、渲染管线
 
+> **2026-11-25 修订**：M0 实测否掉了无头 Chromium（见 `M0-RESULT.md` 第八节），这一节按 FFmpeg 直接合成重写。**这一版还没跑过，是草案。**
+
 ```
-页面（canvas 画形象）
-   │  canvas.captureStream(30)
-   ├──────────────┐
-   │              │
-AudioContext      │
-   │ TTS 音频     │
-   │ + BGM        │
-   ▼              ▼
-MediaStreamDestination ──► MediaStream ──► MediaRecorder ──► FFmpeg ──► RTMP
+bg-room.png ────────────────┐
+actions/ 的图与视频 ────────┤  FFmpeg filter_complex   ┌─► H.264 540p ─► RTMP
+                            ├─（抠像 · 缩放 · 叠层）───┤
+弹幕气泡层 ─────────────────┘                          └─► AAC 混流 ───┘
+TTS 音频 + BGM ───────────────────────►（说话时 BGM 压到 20%）
 ```
 
 要点：
 
-- **画面**：一张底图（房间）+ 一个角色层（立绘或 Live2D）+ 特效层（礼物、弹幕气泡）。角色层用参数驱动：`breath`、`blink`、`tailSwing`、`headTilt`、`mouthOpen`。
-- **音频**：TTS 音频用 `createMediaElementSource()` 接进 `AudioContext`，BGM 走增益节点压低，统一进 `MediaStreamDestination`。**音画必须合成一条流**，分开推必然会漂。
-- **音量**：说话时 BGM 自动降到 20%，说完 0.5 秒内升回来（真主播的「压麦」习惯）。
-- **无头环境**：Chromium 启动参数至少要有 `--autoplay-policy=no-user-gesture-required`、`--use-fake-device-for-media-stream`、`--use-fake-ui-for-media-stream`，并给它一个 PulseAudio null sink，否则 AudioContext 可能不出声。
+- **音画分开合成。** 声音不进浏览器，直接由 FFmpeg 混流。这样避开 headless 音频那一堆坑（没有音频设备、自动播放被拦），同步靠时间戳而不是靠一条流。原来「分开推必然漂」的结论换成 FFmpeg 内部对齐后就不成立了，但**要对齐，不能各推各的**。
+- **叠层顺序。** 背景 → 角色（按 540p 等比缩放，站在画面中部偏左，右侧留弹幕位）→ 弹幕气泡。
+- **角色怎么动。** 现有 8 段 5 秒动作，用 concat 拼接、段落之间交叉淡化；平时循环 `idle-base` 并叠 `zoompan` 做呼吸。**眨眼没有素材**，得单独补眼睛图层或两帧。
+- **抠像放在离线。** 素材没有 alpha（见 `assets/README.md`），先抠成透明 PNG 序列，别在推流时实时抠——2 核扛不住。
+- **编码。** x264 veryfast / 540p / 30fps / 1.5–2Mbps。M0 实测推送时 CPU 约 34%、编码进程 124MB。
 
 ## 二、编码与推流
 
-- MediaRecorder 优先 `mimeType: 'video/x-matroska;codecs=avc1,opus'`，这样 FFmpeg 可以 `-c:v copy -c:a copy` 直接转发，**几乎不占 CPU**。
-- 如果浏览器不支持，退回 `video/webm;codecs=vp8,opus`，此时 FFmpeg 要转 H.264——**必须降分辨率或帧率**，否则 2 核顶不住。
-- 推流参数（540p 档起步）：
+- **没有浏览器就没有 MediaRecorder**，「免转码直通」这条路一起没了。x264 编码就是 CPU 的主要开销，M0 实测 540p 约 34% 单核、编码进程 124MB。
+- 推流参数（540p 档起步，草案，未实测）：
 
 ```
-ffmpeg -f matroska -i pipe:0 -c copy -f flv \
+ffmpeg -re -i composed.mkv \
+  -c:v libx264 -preset veryfast -b:v 1.5M -maxrate 2M -bufsize 4M \
+  -pix_fmt yuv420p -g 60 \
+  -c:a aac -b:a 128k -ar 48000 -f flv \
   "rtmp://live-push.bilivideo.com/live-bvc/?streamname=...&key=..."
 ```
 
