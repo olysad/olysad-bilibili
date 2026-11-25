@@ -158,3 +158,38 @@ M0 的验收目标（能推、能看到、数据记录）已达成。但**画面
 | MediaRecorder 出流 | FFmpeg 直接吃图片序列与音频 | 链路更短，出错点更少 |
 
 代价是：**Live2D 那类骨骼动画用不了**，只能做「一张图 + 轻动效」。要做转身、摆手，得上序列帧或真正的渲染器，那是另一个量级的成本。
+
+## 九、服务器现状（2026-11-25 清理后）
+
+清理原则：**只留直播相关的，其余全删**（用户明确授权）。
+
+### 保留
+
+| 位置 | 大小 | 内容 |
+| --- | --- | --- |
+| `~/arcana-world` | 122M | 程序本体 + TTS / 浮层辅助程序 |
+| `~/.arcana` | 364K | 配置、日志、登录凭据（600） |
+| `~/aw-tools` | 20K | M0 期间的一次性脚本，留档用 |
+
+### 删除
+
+| 东西 | 大小 |
+| --- | --- |
+| `/tmp/napcat-docker.tar`（QQBot 时期的镜像包） | 584M |
+| `~/node`（原 DSH 环境） | 1.2G |
+| `~/.npm` 缓存 | 270M |
+| apt 包缓存 | 373M |
+| `~/remotion-test` + `~/.dsh` + `/tmp` 里 60 个旧脚本 | 合计约 500M |
+
+结果：磁盘 **11G → 8.3G**（使用率 29% → 23%），常驻内存约 500MB / 1967MB。
+
+**注意**：删掉 `~/node` 之后，服务器上已经没有 DSH 了。以后要在这台机器上跑 DSH 需要重装。
+
+### 现在的启动方式
+
+```bash
+tmux new -d -s tu "cd ~/arcana-world && ./arcana-world --tui --lang zh-CN --obs-auto-connect=false --obs-auto-stream=false"
+tmux attach -t tu
+```
+
+`--obs-auto-connect=false --obs-auto-stream=false` 两个参数不能省，否则开播前会先连 OBS，连不上就直接中止。
