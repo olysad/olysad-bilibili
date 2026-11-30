@@ -14,7 +14,7 @@
 
 ## 怎么生成的
 
-千问生图 + 图生视频，参考图取自 `olysad/whale-girl-card/frames/f01.png`（缩到 512px）保持画风一致。过程记录与总览图在 `tmp/runs/2026-11-25-直播动作库/`。
+千问生图 + 图生视频，参考图取自 `olysad/whale-girl-card/frames/f01.png`（缩到 512px）保持画风一致。过程记录与总览图在 `media/runs/2026-11-25-直播动作库/`。
 
 图生视频用 `wan2.2-i2v-flash`（约 2 分钟，能出全身）。`wan2.7-r2v` 跑了 31 分钟还只给大头特写，别用。
 

@@ -1,7 +1,7 @@
 # 弹幕直连实测（2026-11-30）
 
 > 这份文件只记**跑过的东西和真实数据**。没跑的不写，跑失败的照实写。
-> 测试脚本在 `/root/workspace/tmp/live-test/`，可复跑的完整版是 `danmaku3.py`。
+> 测试脚本在 `scripts/danmaku3.py`（原在 `tmp/live-test/`，已整理入库），可复跑的完整版就是它。
 
 ## 一、结论先行
 
@@ -184,7 +184,7 @@ UNIVERSAL_EVENT_GIFT_V2      1
 
 ## 十、可以直接用的脚本
 
-`/root/workspace/tmp/live-test/danmaku3.py`：
+`scripts/danmaku3.py`：
 
 ```bash
 python3 danmaku3.py "545068,1712257674" 60

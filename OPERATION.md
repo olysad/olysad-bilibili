@@ -128,7 +128,7 @@
 | ① 选题 | **没有** | 需要写：热点抓取 + 筛选 |
 | ② 写稿 | **半有** | 有两套现成的分镜/脚本模板，但没有「按人设自动写」的环节 |
 | ③ 配音 | **已验证** | `breeze` TTS，带逐字时间戳；密钥在 `gen/breeze.ini` |
-| ④ 合成 | **已验证** | `tmp/runs/2026-11-26-critique-video/` 里的 `drive_by_voice.py` + `assemble.py` |
+| ④ 合成 | **已验证** | `media/runs/2026-11-26-critique-video/` 里的 `drive_by_voice.py` + `assemble.py` |
 | ⑤ 封面标题 | **没有** | 需要写 |
 | ⑥ 待发队列 | **没有** | 需要建目录约定 |
 | ⑦ 发布 | **必须人做** | 平台限制 |

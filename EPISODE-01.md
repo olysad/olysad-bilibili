@@ -19,21 +19,21 @@
 
 ## 二、已经做出来的东西
 
-所有中间产物在 `/root/workspace/tmp/video/`（不进仓库，体积大）；这里记的是路径与内容。
+所有中间产物在 `media/archive/EPISODE-01/`（不进仓库，体积大）；这里记的是路径与内容。
 
 | 产物 | 路径 | 内容 | 状态 |
 | --- | --- | --- | --- |
-| 终稿逐字稿 | `tmp/video/final-script.md` | 1295 字 / 13 段，带时间轴、剪辑提示、口播提示、引用卡 | 可用 |
-| 分镜与素材包 | `tmp/video/storyboard.md` | 10 镜分镜表、16 项素材清单、5 个标题、3 套封面、三种做法的工时估算 | 可用 |
-| 事实卡 | `tmp/video/facts.md` | F1–F8 事实卡，逐条出处、可信度、用法与风险 | 可用 |
-| 红队报告 | `tmp/video/redteam.md` | 20 条攻击，抓出「虚构剧情」「口吻俯视」「超时」等问题 | 已并入终稿 |
-| 三版草稿 | `tmp/video/draft-a/b/c.md` | 共情流 / 拆解流 / 节奏流 | 备查 |
-| 分段提词稿 | `tmp/video/record/part1~3.md` | 按录音切的稿，一行一口气，标了停顿 | 备用（真人念才用） |
-| 角色定版 ×4 | `tmp/video/art/mingyue-01~04.png` | 正面 / 侧面 / 歪头 / 半身微笑，1024×1536 | 可用 |
-| 配音 ×13 | `tmp/video/voice/seg-01~13.mp3` | Yunxi 男声，rate -4%，逐段生成 | 可用 |
-| 音色试听 ×3 | `tmp/video/voice/试音-*.mp3` | Yunxi / Xiaoxiao / Yunjian | 已选定 Yunxi |
-| 参考图 | `tmp/video/ref/ref-512.jpg` | 从报道配图截的大肥鱼形象，压缩到 29KB 做参考 | 一次性使用 |
-| 新闻截图 ×3 | `tmp/video/shots/news-*.jpg` | 中国青年报 2021-08-12、澎湃金融八卦女 2026-10-24、网易号国创漫话 2026-11-01 的标题页 | 已截、可用 |
+| 终稿逐字稿 | `media/archive/EPISODE-01/final-script.md` | 1295 字 / 13 段，带时间轴、剪辑提示、口播提示、引用卡 | 可用 |
+| 分镜与素材包 | `media/archive/EPISODE-01/storyboard.md` | 10 镜分镜表、16 项素材清单、5 个标题、3 套封面、三种做法的工时估算 | 可用 |
+| 事实卡 | `media/archive/EPISODE-01/facts.md` | F1–F8 事实卡，逐条出处、可信度、用法与风险 | 可用 |
+| 红队报告 | `media/archive/EPISODE-01/redteam.md` | 20 条攻击，抓出「虚构剧情」「口吻俯视」「超时」等问题 | 已并入终稿 |
+| 三版草稿 | `media/archive/EPISODE-01/draft-a/b/c.md` | 共情流 / 拆解流 / 节奏流 | 备查 |
+| 分段提词稿 | `media/archive/EPISODE-01/record/part1~3.md` | 按录音切的稿，一行一口气，标了停顿 | 备用（真人念才用） |
+| 角色定版 ×4 | `media/archive/EPISODE-01/art/mingyue-01~04.png` | 正面 / 侧面 / 歪头 / 半身微笑，1024×1536 | 可用 |
+| 配音 ×13 | `media/archive/EPISODE-01/voice/seg-01~13.mp3` | Yunxi 男声，rate -4%，逐段生成 | 可用 |
+| 音色试听 ×3 | `media/archive/EPISODE-01/voice/试音-*.mp3` | Yunxi / Xiaoxiao / Yunjian | 已选定 Yunxi |
+| 参考图 | `media/archive/EPISODE-01/ref/ref-512.jpg` | 从报道配图截的大肥鱼形象，压缩到 29KB 做参考 | 一次性使用 |
+| 新闻截图 ×3 | `media/archive/EPISODE-01/shots/news-*.jpg` | 中国青年报 2021-08-12、澎湃金融八卦女 2026-10-24、网易号国创漫话 2026-11-01 的标题页 | 已截、可用 |
 
 配音段落总字数 1572（含标点），与终稿对应；段间停顿按 1.5 / 1.0 秒设计，写在 `voice/manifest.json` 里。
 
@@ -122,9 +122,9 @@
 
 **成片**
 
-- `tmp/video/out.mp4`：4:55，1920×1080，纯口播无配乐
-- `tmp/video/out-bgm.mp4`：同片 + 合成垫音（ffmpeg `aevalsrc` 生成的低频 pad，不是版权音乐，可随时换掉）
-- 13 张画面卡、13 段配音、终稿、分镜都在 `tmp/video/`，不进仓库
+- `media/archive/EPISODE-01/out.mp4`：4:55，1920×1080，纯口播无配乐
+- `media/archive/EPISODE-01/out-bgm.mp4`：同片 + 合成垫音（ffmpeg `aevalsrc` 生成的低频 pad，不是版权音乐，可随时换掉）
+- 13 张画面卡、13 段配音、终稿、分镜都在 `media/archive/EPISODE-01/`，不进仓库
 
 **怎么合出来的**
 

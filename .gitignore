@@ -29,3 +29,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# 视频素材与成片（2026-11-30 从 tmp 整理进来，体积大，不进仓库）
+media/
