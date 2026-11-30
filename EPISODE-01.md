@@ -84,7 +84,7 @@
 
 ### 明天按这个顺序做
 
-1. **转到服务器上做**：`remotion-test:latest` 镜像里已经有 ffmpeg 和 `fonts-noto-cjk`（见 `docs/AGENTS-tools.md` 9.4），本地别再折腾 apt；
+1. **转到服务器上做**：`remotion-test:latest` 镜像里已经有 ffmpeg 和 `fonts-noto-cjk`（见 `docs/AGENTS-tools.md` 9.5；注意这个镜像 2026-11-25 已清理，要用得照那一节重新构建），本地别再折腾 apt；
 2. **画面卡**：在容器里用镜像自带的中文字体画 13 张 1080p（深蓝底白字，右下角「AI 生成内容」，左下角来源角标），或本地 PIL 画好再传；
 3. **合成**：容器内 ffmpeg 把图 + 音频 + 段间静音拼成 mp4，先出 720p 试片；
 4. **自查**：全片过一遍 AI 标识、来源角标、打码、同屏禁令。
