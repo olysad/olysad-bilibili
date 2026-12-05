@@ -93,7 +93,7 @@
 
 ## 六、踩过的坑（下次别重复）
 
-- `~/.dsh/qwen-gen.sh` 的参考图走命令行传 base64，**大图会报 `Argument list too long`**。先把参考图压到 ~30KB（512px / q78）再传，实测可用。
+- 旧版 `~/.dsh/qwen-gen.sh` 的参考图走命令行传 base64，**大图会报 `Argument list too long`**。**2026-11-25 已修**：现在的 `/root/workspace/tools/gen/gen.sh` 改走 stdin + 临时文件，超过 4MB 的参考图会自动压到 1024 边长再发，不用再手动压到 30KB。
 - `edge-tts` 用清华 pypi 索引装不上（报 no versions），换官方 `--index-url https://pypi.org/simple` 才成功；命令行工具不进 PATH，用 `python3 -m edge_tts`。
 - 这台机器（proot）没有 `ffmpeg`、没有中文系统字体，`apt` 默认源极慢——以后**优先 pip / npm 镜像**，别默认 apt 能行。
 - 分镜包原本以草稿 C 为底本，和终稿对不上，已改为以终稿为准，并补了「终稿段落 → 镜头」映射（身份段提前、来路段后移）。
